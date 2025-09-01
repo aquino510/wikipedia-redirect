@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Wikipedia auto-idioma</title>
+<script>
+const map = {
+  'pt': 'pt', 'pt-br': 'pt', 'pt-pt': 'pt',
+  'en': 'en','es':'es','fr':'fr','de':'de','it':'it',
+  'ja':'ja','zh':'zh','ru':'ru','pl':'pl','nl':'nl',
+  'ar':'ar','tr':'tr','uk':'uk','sv':'sv','fa':'fa',
+  'he':'he','ko':'ko'
+};
+const prefs = navigator.languages || [navigator.language || 'en'];
+let code = 'en';
+for (const l of prefs) {
+  const b = l.toLowerCase();
+  if (map[b]) { code = map[b]; break; }
+  const s = b.split('-')[0];
+  if (map[s]) { code = map[s]; break; }
+}
+location.replace('https://' + code + '.wikipedia.org/');
+</script>
